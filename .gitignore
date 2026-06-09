@@ -57,6 +57,9 @@ yalc.lock
 *.tgz
 
 # Compiled plugin
-dist
+# ADMINISTRATE FORK: dist is committed so this can be consumed as a git
+# dependency by a production `sanity build` (which resolves dist, not src).
+# Rebuild with `npm run build` after merging upstream.
+# dist
 
 .sanity

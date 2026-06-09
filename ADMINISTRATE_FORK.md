@@ -8,9 +8,19 @@ by the marketing-site Sanity Studio as a git dependency:
 "sanity-plugin-media": "github:alexelash/sanity-plugin-media#administrate-customizations"
 ```
 
-The Studio resolves the package's `"source"` export condition, so it compiles
-`src/` directly — no published `dist/` is required for a git install (the `husky`
-`prepare` hook has been removed so `npm install` from git does not fail).
+`sanity dev` resolves the package's `"source"` export (compiles `src/` directly),
+but `sanity build` (production) resolves `dist/`. So the built `dist/` is
+**committed to this branch** (it is normally gitignored) — that makes the fork
+installable as a git dependency without a build step at consume time. The
+`husky` `prepare` hook is removed so `npm install` from git does not fail.
+
+After changing `src/`, rebuild and commit `dist/`:
+
+```bash
+npm install --legacy-peer-deps
+npm run build
+git add -f dist && git commit -m "Rebuild dist"
+```
 
 ## Customizations on the `administrate-customizations` branch
 
