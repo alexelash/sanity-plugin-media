@@ -225,7 +225,11 @@ const DialogAssetEdit = (props: Props) => {
   // Submit react-hook-form
   const onSubmit: SubmitHandler<AssetFormData> = useCallback(
     formData => {
-      if (!assetItem?.asset) {
+      // ADMINISTRATE FORK: use `currentAsset` (the snapshot fallback) instead of
+      // `assetItem?.asset`. When the editor is opened from an image field nested
+      // in a document, the asset is often absent from the redux store, so
+      // `assetItem` is undefined and Save silently no-ops. Upstream issue #272.
+      if (!currentAsset) {
         return
       }
 
@@ -233,8 +237,8 @@ const DialogAssetEdit = (props: Props) => {
 
       dispatch(
         assetsActions.updateRequest({
-          asset: assetItem?.asset,
-          closeDialogId: assetItem?.asset._id,
+          asset: currentAsset,
+          closeDialogId: currentAsset._id,
           formData: {
             ...sanitizedFormData,
             // Map tags to sanity references
@@ -253,7 +257,7 @@ const DialogAssetEdit = (props: Props) => {
         })
       )
     },
-    [assetItem?.asset, dispatch]
+    [currentAsset, dispatch]
   )
 
   // Listen for asset mutations and update snapshot

@@ -1,3 +1,4 @@
+import {TagsIcon} from '@sanity/icons'
 import {Box, Button, Flex, Inline, useMediaIndex} from '@sanity/ui'
 import {useDispatch} from 'react-redux'
 import useTypedSelector from '../../hooks/useTypedSelector'
@@ -8,7 +9,6 @@ import OrderSelect from '../OrderSelect'
 import Progress from '../Progress'
 import SearchFacets from '../SearchFacets'
 import SearchFacetsControl from '../SearchFacetsControl'
-import TagIcon from '../TagIcon'
 import TextInputSearch from '../TextInputSearch'
 
 const Controls = () => {
@@ -112,11 +112,7 @@ const Controls = () => {
             <Box display={['none', 'none', 'block']} marginLeft={2}>
               <Button
                 fontSize={1}
-                icon={
-                  <Box style={{transform: 'scale(0.75)'}}>
-                    <TagIcon />
-                  </Box>
-                }
+                icon={TagsIcon}
                 onClick={toggleTagsPanelToggle}
                 mode={tagsPanelVisible ? 'default' : 'ghost'}
                 text={tagsPanelVisible ? 'Tags' : ''}
